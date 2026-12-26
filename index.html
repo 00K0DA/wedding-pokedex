@@ -50,12 +50,13 @@ h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
              var(--art) no-repeat right -16px top -10px/140px auto;
   -webkit-mask-image:linear-gradient(to bottom,#000 55px,transparent 150px);
   mask-image:linear-gradient(to bottom,#000 55px,transparent 150px)}
-.s{grid-row:1/3;height:84px;display:flex;align-items:center;justify-content:center;
+.s{grid-row:1/4;height:84px;display:flex;align-items:center;justify-content:center;
   background:var(--tile);border-radius:12px}
 img{image-rendering:pixelated}
 .nm{font-weight:700;font-size:20px;line-height:1.35;padding-top:2px}
+.byline{margin:2px 0}
 .by{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;
-  border:1px solid;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+  border:1px solid;border-radius:999px;padding:1px 9px;white-space:nowrap}
 .by.g{color:#2c4a6e;border-color:#2c4a6e}
 .by.b{color:#8e3a3f;border-color:#8e3a3f}
 .by.w{color:#8a6d3b;border-color:#b89b5e}
@@ -113,9 +114,10 @@ for(const g of GROUPS){
   for(const p of g.m){
     const card=el('div',{className:p.p.length>1?'c multi':'c',id:p.id},
       el('div',{className:'s'},...p.p.map(i=>pic(i,p.p.length>1?38:72))),
-      el('div',{className:'nm'},p.n,...(p.by==='新郎'?[]:[el('span',{
-        className:'by '+(p.by==='新婦'?'b':'w'),
-        textContent:p.by==='新婦'?'新婦が選びました':'ふたりで選びました'})])),
+      el('div',{className:'nm',textContent:p.n}),
+      el('div',{className:'byline'},el('span',{
+        className:'by '+({'新婦':'b','二人で':'w'}[p.by]||'g'),
+        textContent:p.by==='新婦'?'新婦が選びました':p.by==='二人で'?'ふたりで選びました':'新郎が選びました'})),
       el('div',{className:'pk',textContent:p.k}));
     if(ART[p.p[0]])card.style.setProperty('--art','url("'+ART[p.p[0]]+'")');
     if(p.p[1]&&ART[p.p[1]])card.style.setProperty('--art2','url("'+ART[p.p[1]]+'")');

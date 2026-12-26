@@ -117,9 +117,9 @@ for(const g of GROUPS){
         target:'_blank',rel:'noopener',textContent:label}))}
     const card=el('div',{className:p.p.length>1?'c multi':'c',id:p.id},
       el('div',{className:'s'},...p.p.map(i=>pic(i,p.p.length>1?38:72))),
-      el('div',{className:'nm'},p.n,el('span',{
-        className:'by '+({'新婦':'b','二人で':'w'}[p.by]||'g'),
-        textContent:p.by==='二人で'?'ふたりでチョイス':p.by+'チョイス'})),
+      el('div',{className:'nm'},p.n,...(p.by==='新郎'?[]:[el('span',{
+        className:'by '+(p.by==='新婦'?'b':'w'),
+        textContent:p.by==='新婦'?'新婦が選びました':'ふたりで選びました'})])),
       el('div',{className:'pk',textContent:p.k}));
     if(ART[p.p[0]])card.style.setProperty('--art','url("'+ART[p.p[0]]+'")');
     if(p.pol)card.append(el('p',{className:'pol',textContent:p.pol}));

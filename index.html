@@ -45,12 +45,6 @@ h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
   -webkit-mask-image:linear-gradient(to left,#000 28%,transparent 72%);
   mask-image:linear-gradient(to left,#000 28%,transparent 72%)}
 .c>*{position:relative;z-index:1}
-.zk{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.zk a{font-size:15px;font-weight:600;color:var(--golddeep);text-decoration:none;
-  border:1.5px solid var(--gold);border-radius:999px;padding:7px 15px;background:var(--bg);white-space:nowrap}
-.c.multi .zk{position:static;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;
-  justify-content:flex-end;margin-top:8px}
-.c.multi .nm{padding-right:0}
 .c.multi::before{
   background:var(--art2) no-repeat right 128px top -14px/120px auto,
              var(--art) no-repeat right -16px top -10px/140px auto;
@@ -59,7 +53,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
 .s{grid-row:1/3;height:84px;display:flex;align-items:center;justify-content:center;
   background:var(--tile);border-radius:12px}
 img{image-rendering:pixelated}
-.nm{font-weight:700;font-size:20px;line-height:1.35;padding-top:2px;padding-right:118px}
+.nm{font-weight:700;font-size:20px;line-height:1.35;padding-top:2px}
 .by{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;
   border:1px solid;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:3px;white-space:nowrap}
 .by.g{color:#2c4a6e;border-color:#2c4a6e}
@@ -67,9 +61,9 @@ img{image-rendering:pixelated}
 .by.w{color:#8a6d3b;border-color:#b89b5e}
 .pk{color:var(--sub);font-size:16px}
 .pol{grid-column:1/-1;margin:6px 0 0;font-size:17.5px}
-.dex{grid-column:1/-1;margin:8px 0 0;padding:10px 13px;background:var(--chip);
+.dex{display:block;grid-column:1/-1;margin:8px 0 0;padding:10px 13px;background:var(--chip);
   border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
-  color:var(--sub);font-size:15.5px;line-height:1.7}
+  color:var(--sub);font-size:15.5px;line-height:1.7;text-decoration:none}
 .dex b{display:block;font-size:14px;color:var(--golddeep);font-weight:600}
 .dex a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #none{color:var(--sub);margin:28px 0;text-align:center}
@@ -116,10 +110,6 @@ for(const g of GROUPS){
   const sec=el('section',{},el('h2',{textContent:g.t}),grid);
   sec.people=g.m;
   for(const p of g.m){
-    const zk=el('div',{className:'zk'});
-    for(const i of p.p){const label=p.p.length>1?NO[i].name+'の図鑑 ↗':'公式図鑑 ↗';
-      zk.append(el('a',{href:'https://zukan.pokemon.co.jp/detail/'+NO[i].u,
-        target:'_blank',rel:'noopener',textContent:label}))}
     const card=el('div',{className:p.p.length>1?'c multi':'c',id:p.id},
       el('div',{className:'s'},...p.p.map(i=>pic(i,p.p.length>1?38:72))),
       el('div',{className:'nm'},p.n,...(p.by==='新郎'?[]:[el('span',{
@@ -129,8 +119,9 @@ for(const g of GROUPS){
     if(ART[p.p[0]])card.style.setProperty('--art','url("'+ART[p.p[0]]+'")');
     if(p.p[1]&&ART[p.p[1]])card.style.setProperty('--art2','url("'+ART[p.p[1]]+'")');
     if(p.pol)card.append(el('p',{className:'pol',textContent:p.pol}));
-    for(const d of p.d)card.append(el('p',{className:'dex'},el('b',{textContent:'図鑑説明'+(p.d.length>1?'（'+d.nm+'）':'')}),d.t.replace(/　/g,'')));
-    card.append(zk);
+    p.d.forEach((d,ix)=>card.append(el('a',{className:'dex',
+      href:'https://zukan.pokemon.co.jp/detail/'+NO[p.p[ix]].u,target:'_blank',rel:'noopener'},
+      el('b',{textContent:'図鑑説明'+(p.d.length>1?'（'+d.nm+'）':'')+' ↗'}),d.t.replace(/　/g,''))));
     p.row=card;grid.append(card)}
   secs.push(sec);$('list').append(sec);
   $('cats').append(el('button',{type:'button',textContent:g.t,onclick:()=>{

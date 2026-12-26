@@ -51,6 +51,11 @@ h2::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
 .c.multi .zk{position:static;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;
   justify-content:flex-end;margin-top:8px}
 .c.multi .nm{padding-right:0}
+.c.multi::before{
+  background:var(--art2) no-repeat right 128px top -14px/120px auto,
+             var(--art) no-repeat right -16px top -10px/140px auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55px,transparent 150px);
+  mask-image:linear-gradient(to bottom,#000 55px,transparent 150px)}
 .s{grid-row:1/3;height:84px;display:flex;align-items:center;justify-content:center;
   background:var(--tile);border-radius:12px}
 img{image-rendering:pixelated}
@@ -122,6 +127,7 @@ for(const g of GROUPS){
         textContent:p.by==='新婦'?'新婦が選びました':'ふたりで選びました'})])),
       el('div',{className:'pk',textContent:p.k}));
     if(ART[p.p[0]])card.style.setProperty('--art','url("'+ART[p.p[0]]+'")');
+    if(p.p[1]&&ART[p.p[1]])card.style.setProperty('--art2','url("'+ART[p.p[1]]+'")');
     if(p.pol)card.append(el('p',{className:'pol',textContent:p.pol}));
     for(const d of p.d)card.append(el('p',{className:'dex'},el('b',{textContent:'図鑑説明'+(p.d.length>1?'（'+d.nm+'）':'')}),d.t.replace(/　/g,'')));
     card.append(zk);
